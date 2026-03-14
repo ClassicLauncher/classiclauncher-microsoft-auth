@@ -1,0 +1,40 @@
+name: Microsoft Account
+description: Microsoft OAuth 2.0 device code authentication for Minecraft Java Edition and Bedrock Edition (Xbox Live, XSTS, refresh tokens).
+minLauncherVersion: "0.0.1"
+pageUrl: https://classiclauncher.net/microsoft-account-extension
+maven:
+  groupId: net.classiclauncher.extension
+  artifactId: microsoft-auth
+  version: 0.0.1
+repositories:
+  0:
+    url: https://repo.classiclauncher.net/releases
+dependencies:
+  0:
+    groupId: net.raphimc
+    artifactId: MinecraftAuth
+    version: 5.0.0
+    repositories:
+      0:
+        url: https://maven.lenni0451.net/releases
+  1:
+    groupId: net.lenni0451.commons
+    artifactId: httpclient
+    version: 1.9.2
+    repositories:
+      0:
+        url: https://maven.lenni0451.net/releases
+  2:
+    groupId: net.lenni0451.commons
+    artifactId: gson
+    version: 1.9.2
+    repositories:
+      0:
+        url: https://maven.lenni0451.net/releases
+  3:
+    groupId: com.google.code.gson
+    artifactId: gson
+    version: 2.13.2
+    repositories:
+      0:
+        url: https://repo.maven.apache.org/maven2/
