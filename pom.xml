@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>net.classiclauncher.extension</groupId>
+	<artifactId>microsoft-auth</artifactId>
+	<version>0.0.1</version>
+
+	<properties>
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<dependencies>
+		<!--
+			The Launcher JAR provides all Launcher classes at compile time.
+			It is NOT included in the extension JAR — the Launcher classloader
+			supplies these classes when it loads the extension at runtime.
+		-->
+		<dependency>
+			<groupId>net.classiclauncher</groupId>
+			<artifactId>ClassicLauncher</artifactId>
+			<version>0.0.1</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!--
+			MinecraftAuth and its transitive deps are compile-scoped so the extension
+			code can reference them. They are NOT bundled in the extension JAR —
+			they are declared as runtime dependencies in manifest.yml and downloaded
+			by the Launcher's LibraryManager at extension load time.
+		-->
+		<dependency>
+			<groupId>net.raphimc</groupId>
+			<artifactId>MinecraftAuth</artifactId>
+			<version>5.0.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>2.13.2</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>net.lenni0451.commons</groupId>
+			<artifactId>httpclient</artifactId>
+			<version>1.9.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>net.lenni0451.commons</groupId>
+			<artifactId>gson</artifactId>
+			<version>1.9.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<!--
+			Log4j2 API is bundled in the Launcher JAR and available at runtime.
+			Declared here as provided so the extension can compile against it.
+		-->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.24.3</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+	<repositories>
+		<repository>
+			<id>lenni0451-releases</id>
+			<url>https://maven.lenni0451.net/releases</url>
+		</repository>
+	</repositories>
+
+	<build>
+		<plugins>
+			<!-- Spotless Formatter -->
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>3.3.0</version>
+				<configuration>
+					<java>
+						<removeUnusedImports/>
+						<importOrder>
+							<order>java,javax,org,com,</order>
+						</importOrder>
+						<eclipse>
+							<file>eclipse-formatter.xml</file>
+						</eclipse>
+						<trimTrailingWhitespace/>
+						<lineEndings>UNIX</lineEndings>
+					</java>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<phase>verify</phase>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.3.0</version>
+				<configuration>
+					<archive>
+						<manifestEntries>
+							<Implementation-Title>Microsoft Account Extension</Implementation-Title>
+							<Implementation-Version>${project.version}</Implementation-Version>
+						</manifestEntries>
+					</archive>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
