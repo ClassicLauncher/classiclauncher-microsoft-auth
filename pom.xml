@@ -23,7 +23,7 @@
 		<dependency>
 			<groupId>net.classiclauncher</groupId>
 			<artifactId>ClassicLauncher</artifactId>
-			<version>1.0.0</version>
+			<version>1.0.2</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -48,13 +48,13 @@
 		<dependency>
 			<groupId>net.lenni0451.commons</groupId>
 			<artifactId>httpclient</artifactId>
-			<version>1.9.0</version>
+			<version>1.9.2</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>net.lenni0451.commons</groupId>
 			<artifactId>gson</artifactId>
-			<version>1.9.0</version>
+			<version>1.9.2</version>
 			<scope>provided</scope>
 		</dependency>
 		<!--
